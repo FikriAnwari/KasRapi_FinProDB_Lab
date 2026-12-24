@@ -12,6 +12,10 @@ KasRapi membantu pemilik UMKM mencatat penjualan, pembelian, biaya, utang dan pi
 
 > Integrasi bank disimulasikan: petugas ber-role BANK login ke aplikasi ini untuk mengisi mutasi dan memvalidasi pinjaman. Tidak ada koneksi ke API bank sungguhan.
 
+## Website Demo
+
+Untuk Demo web bisa diakses melalui [kas-rapi.up.railway.app]
+
 ## Teknologi
 
 - Database: PostgreSQL (versi 14 ke atas)
