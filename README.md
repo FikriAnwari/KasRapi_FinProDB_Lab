@@ -1,4 +1,4 @@
-# KasRapi v2 – Sistem Pencatatan Arus Keuangan UMKM
+# KasRapi – Sistem Pencatatan Arus Keuangan UMKM
 
 Final Project LAB Database Technology (COMP6852004) – BINUS @Malang, Kelompok 7 kelas BB20.
 
@@ -11,6 +11,10 @@ Final Project LAB Database Technology (COMP6852004) – BINUS @Malang, Kelompok 
 KasRapi membantu pemilik UMKM mencatat penjualan, pembelian, biaya, utang dan piutang, sekaligus memisahkan uang pribadi dari uang usaha. Pemilik mendaftarkan 1 rekening pribadi dan 1 rekening usaha. Setiap bulan aplikasi meminta mutasi kedua rekening ke bank, lalu mencocokkan mutasi rekening usaha dengan catatan di aplikasi, sehingga transaksi yang terlewat (ketlisut) langsung terlihat. Pemilik juga bisa mengajukan pinjaman usaha yang divalidasi petugas bank di aplikasi yang sama.
 
 > Integrasi bank disimulasikan: petugas ber-role BANK login ke aplikasi ini untuk mengisi mutasi dan memvalidasi pinjaman. Tidak ada koneksi ke API bank sungguhan.
+
+## Website Demo
+
+Untuk Demo web bisa diakses melalui [kas-rapi.up.railway.app](https://kas-rapi.up.railway.app)
 
 ## Teknologi
 
@@ -93,17 +97,6 @@ Semua akun memakai kata sandi **`kasrapi123`**.
 | Pemilik usaha (USER) | `budi@kasrapi.id` | Usaha kedua, untuk menunjukkan data antar-usaha terpisah |
 | Petugas bank BRI (BANK) | `rina.bri@kasrapi.id` | Validasi pinjaman ke BRI, isi dan kirim mutasi rekening BRI |
 | Petugas bank BCA (BANK) | `dedi.bca@kasrapi.id` | Isi dan kirim mutasi rekening BCA |
-
-## Alur demo (untuk video)
-
-1. Masuk sebagai **Sari** → Dashboard menampilkan saldo, kas masuk/keluar, estimasi laba, tagihan dan stok menipis.
-2. **Transaksi → + Tambah transaksi**: catat penjualan (Create), buka detailnya (Read), ubah catatan/jatuh tempo (Update), hapus transaksi yang belum dibayar (Delete).
-3. **Produk & Stok**: tambah, ubah, hapus produk. Produk yang sudah dipakai otomatis dinonaktifkan, bukan dihapus.
-4. **Utang & Piutang**: catat cicilan piutang Pak Joko. Coba bayar melebihi sisa → ditolak database.
-5. **Rekap Bulanan (November 2026)**: ada 2 mutasi rekening usaha yang belum tercatat. Klik **Catat jadi transaksi**.
-6. **Pinjaman Usaha**: ajukan pinjaman baru.
-7. Keluar, masuk sebagai **Rina (BRI)** → **Validasi Pinjaman**: setujui atau tolak (penolakan wajib alasan), lalu tandai dicairkan.
-8. **Permintaan Mutasi**: isi baris mutasi lalu kirim. Mutasi otomatis dicocokkan dengan pembayaran yang sudah dicatat.
 
 ## Aturan yang dijaga database
 
