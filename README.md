@@ -14,7 +14,7 @@ KasRapi membantu pemilik UMKM mencatat penjualan, pembelian, biaya, utang dan pi
 
 ## Website Demo
 
-Untuk Demo web bisa diakses melalui [kas-rapi.up.railway.app](kas-rapi.up.railway.app)
+Untuk Demo web bisa diakses melalui [kas-rapi.up.railway.app](https:://kas-rapi.up.railway.app)
 
 ## Teknologi
 
