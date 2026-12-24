@@ -98,17 +98,6 @@ Semua akun memakai kata sandi **`kasrapi123`**.
 | Petugas bank BRI (BANK) | `rina.bri@kasrapi.id` | Validasi pinjaman ke BRI, isi dan kirim mutasi rekening BRI |
 | Petugas bank BCA (BANK) | `dedi.bca@kasrapi.id` | Isi dan kirim mutasi rekening BCA |
 
-## Alur demo (untuk video)
-
-1. Masuk sebagai **Sari** → Dashboard menampilkan saldo, kas masuk/keluar, estimasi laba, tagihan dan stok menipis.
-2. **Transaksi → + Tambah transaksi**: catat penjualan (Create), buka detailnya (Read), ubah catatan/jatuh tempo (Update), hapus transaksi yang belum dibayar (Delete).
-3. **Produk & Stok**: tambah, ubah, hapus produk. Produk yang sudah dipakai otomatis dinonaktifkan, bukan dihapus.
-4. **Utang & Piutang**: catat cicilan piutang Pak Joko. Coba bayar melebihi sisa → ditolak database.
-5. **Rekap Bulanan (November 2026)**: ada 2 mutasi rekening usaha yang belum tercatat. Klik **Catat jadi transaksi**.
-6. **Pinjaman Usaha**: ajukan pinjaman baru.
-7. Keluar, masuk sebagai **Rina (BRI)** → **Validasi Pinjaman**: setujui atau tolak (penolakan wajib alasan), lalu tandai dicairkan.
-8. **Permintaan Mutasi**: isi baris mutasi lalu kirim. Mutasi otomatis dicocokkan dengan pembayaran yang sudah dicatat.
-
 ## Aturan yang dijaga database
 
 - Role: pemilik usaha dan pemilik rekening harus USER; reviewer pinjaman dan pengirim mutasi harus BANK dari bank yang bersangkutan.
