@@ -1,4 +1,4 @@
-# KasRapi v2 – Sistem Pencatatan Arus Keuangan UMKM
+# KasRapi – Sistem Pencatatan Arus Keuangan UMKM
 
 Final Project LAB Database Technology (COMP6852004) – BINUS @Malang, Kelompok 7 kelas BB20.
 
