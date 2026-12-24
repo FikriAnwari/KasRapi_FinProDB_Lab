@@ -208,7 +208,7 @@ app.delete('/api/transactions/:id', U, wrap(async (req, res) => {
   const t = await owned('transactions', req.params.id, req.businessId);
   const paid = (await one('SELECT COUNT(*)::int AS n FROM payments WHERE transaction_id = $1', [t.id])).n;
   if ((t.type === 'SALE' || t.type === 'PURCHASE') && paid > 0)
-    throw new Error('Penjualan/pembelian yang sudah ada pembayarannya tidak bisa dihapus. Hapus pembayarannya dulu di halaman Tagihan.');
+    throw new Error('Penjualan/pembelian yang sudah ada pembayarannya tidak bisa dihapus. Hapus dulu pembayarannya lewat tombol "Hapus" di bagian Pembayaran pada detail transaksi ini.');
   await tx(async c => {
     await c.query('DELETE FROM payments WHERE transaction_id = $1', [t.id]);
     await c.query('DELETE FROM transactions WHERE id = $1', [t.id]);

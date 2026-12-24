@@ -226,7 +226,7 @@ async function transactionDetail(id) {
       <dt>Total</dt><dd><b>${rp(t.total)}</b></dd><dt>Sudah dibayar</dt><dd>${rp(t.paid)} ${payBadge(t.payment_status)}</dd>
       <dt>Sisa</dt><dd>${rp(t.remaining)}</dd><dt>Jatuh tempo</dt><dd>${tgl(t.due_date)}</dd></dl>
     ${t.items.length ? `<h3>Item</h3>${table([{ h: 'Produk', f: r => esc(r.product_name) }, { h: 'Jumlah', num: 1, f: r => r.quantity }, { h: 'Harga', num: 1, f: r => rp(r.unit_price) }, { h: 'Subtotal', num: 1, f: r => rp(r.quantity * r.unit_price) }], t.items)}<br>` : ''}
-    <h3>Pembayaran</h3>${table([{ h: 'Tanggal', f: r => tgl(r.payment_date) }, { h: 'Akun', f: r => esc(r.account_name) }, { h: 'Nominal', num: 1, f: r => rp(r.amount) }], t.payments, { empty: 'Belum ada pembayaran' })}
+    <h3>Pembayaran</h3>${table([{ h: 'Tanggal', f: r => tgl(r.payment_date) }, { h: 'Akun', f: r => esc(r.account_name) }, { h: 'Nominal', num: 1, f: r => rp(r.amount) }, { h: '', f: r => `<button type="button" class="btn small danger" data-delpay="${r.id}">Hapus</button>` }], t.payments, { empty: 'Belum ada pembayaran' })}
     <br><form class="f"><label class="full">Catatan<input name="note" value="${esc(t.note || '')}"></label>
       ${t.remaining > 0 ? `<label>Jatuh tempo<input type="date" name="due_date" value="${t.due_date || ''}"></label>` : ''}
       <div class="btn-row full"><button class="btn primary">Simpan perubahan</button><button type="button" class="btn danger" id="del">Hapus transaksi</button></div></form>
@@ -238,6 +238,10 @@ async function transactionDetail(id) {
       try { await api('/transactions/' + t.id, { method: 'DELETE' }); closeModal(); toast('Transaksi dihapus'); route(); } catch (e) { toast(e.message, true); }
     };
     if ($('#payBox')) paymentForm($('#payBox'), t, accounts);
+    root.querySelectorAll('[data-delpay]').forEach(b => b.onclick = async () => {
+      if (!confirm('Hapus pembayaran ini? Sisa tagihan akan bertambah lagi.')) return;
+      try { await api('/payments/' + b.dataset.delpay, { method: 'DELETE' }); toast('Pembayaran dihapus'); transactionDetail(t.id); } catch (e) { toast(e.message, true); }
+    });
   });
 }
 
