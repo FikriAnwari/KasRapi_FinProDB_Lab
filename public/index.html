@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KasRapi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <form id="loginForm" class="login-card">
+    <div class="brand-big">KasRapi</div>
+    <p class="muted">Pencatatan arus keuangan UMKM: uang usaha dan uang pribadi tetap terpisah.</p>
+    <label>Email<input name="email" type="email" required value="sari@kasrapi.id"></label>
+    <label>Kata sandi<input name="password" type="password" required value="kasrapi123"></label>
+    <button class="btn primary" type="submit">Masuk</button>
+    <p id="loginError" class="error"></p>
+    <div class="demo-accounts">
+      <p class="muted small">Akun demo (kata sandi <b>kasrapi123</b>):</p>
+      <button type="button" class="chip" data-email="sari@kasrapi.id">Pemilik usaha: Sari</button>
+      <button type="button" class="chip" data-email="rina.bri@kasrapi.id">Petugas bank BRI: Rina</button>
+      <button type="button" class="chip" data-email="dedi.bca@kasrapi.id">Petugas bank BCA: Dedi</button>
+    </div>
+  </form>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">KasRapi</div>
+    <div id="who" class="who"></div>
+    <nav id="nav"></nav>
+    <button id="logout" class="btn ghost small">Keluar</button>
+  </aside>
+  <main>
+    <header class="topbar"><h1 id="title"></h1><div id="actions"></div></header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle"></h2><button class="x" id="modalClose" aria-label="Tutup">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

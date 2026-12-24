@@ -1,0 +1,20 @@
+{
+  "name": "kasrapi",
+  "version": "2.0.0",
+  "description": "KasRapi v2 - Sistem Pencatatan Arus Keuangan UMKM (Final Project LAB Database, Kelompok 7 BB20)",
+  "main": "server.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
+  },
+  "private": true
+}
